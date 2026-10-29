@@ -1,0 +1,23 @@
+# Builds this game and publishes it to GitHub Pages through the org's shared
+# workflow, which also checks game.yaml. Everything else (the guard, the hub
+# card, DNS, the relay) the platform does from game.yaml. Leave this file as is.
+name: game
+
+# Every push is checked and built; only the default branch is published.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: game-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  game:
+    uses: andrenijman-games/.github/.github/workflows/game.yml@v1

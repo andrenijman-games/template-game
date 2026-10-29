@@ -1,0 +1,21 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0d0e12;
+  color: #c9ccd6;
+  font: 15px/1.4 system-ui, sans-serif;
+}
+main {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+canvas {
+  width: min(100%, 800px);
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}

@@ -1,0 +1,10 @@
+// For `npm run relay:dev` only. The platform writes the real config at deploy
+// time from game.yaml's relay block, so the two stay in step through that file:
+// change bindings there, then mirror them here.
+{
+  "name": "dots-relay-dev",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-08-28",
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}
