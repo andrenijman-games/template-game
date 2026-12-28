@@ -1,6 +1,6 @@
-// The relay: one Durable Object per room code, holding that room's sockets.
+// The server: one Durable Object per room code, holding that room's sockets.
 //   GET /ws?room=CODE   join (or start) a room over a WebSocket
-//   GET /health         200 when the relay is up; the platform checks it after a deploy
+//   GET /health         200 when it is up; the platform checks it after a deploy
 //
 // The platform deploys this with ALLOWED_ORIGINS set to the game's own
 // address, and every upgrade is checked against it, so other sites can't open

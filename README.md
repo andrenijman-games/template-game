@@ -1,44 +1,17 @@
-# Dots: the game template
+# Dots: the starter game
 
-A starting point for a game on games.andrenijman.com. It is a small game
-(move a dot with the arrow keys, alone or in an online room) that already does
-everything the platform expects:
+Click **Use this template**, create the repository in **andrenijman-games**, and name it what you want the address to be: a repository called `space-goats` goes live at `space-goats.andrenijman.com`.
 
-- `game.yaml` describes the game: its name, card, credit, how to build it,
-  and its relay. The platform reads it on every push.
-- `.github/workflows/game.yml` calls the organisation's shared workflow, which
-  runs your checks, builds the site and publishes it to GitHub Pages once
-  `publish: true`.
-- `src/worker/` is an optional relay (a Cloudflare Worker with one Durable
-  Object per room). The platform deploys it for you. You never need a
-  Cloudflare account.
-
-The whole guide is in the organisation's
-[CONTRIBUTING.md](https://github.com/andrenijman-games/.github/blob/main/CONTRIBUTING.md).
-
-## Start
+Then change the game, fill in `game.yaml`, replace `screenshot.png`, and push.
 
 ```sh
 npm install
 npm run dev          # the game, at http://localhost:5173
-npm run relay:dev    # the relay, at ws://localhost:8787 (only for online play)
+npm run server:dev   # the server, only for online play
 ```
 
-Open `http://localhost:5173/?room=TEST` in two tabs to play online locally.
+Open `http://localhost:5173/?room=TEST` in two tabs to try online play.
 
-## Make it yours
+No online play? Delete `src/worker/`, `src/shared/`, `wrangler.dev.jsonc`, the `server` block in `game.yaml`, and the `server:dev` script, then shorten `typecheck` in `package.json` to `tsc --noEmit`.
 
-1. Rename it: `name`, `description`, `meta`, `label` and `author` in
-   `game.yaml`, and `name` in `package.json`.
-2. Replace `.github/game-card.png` with a 1000×525 (or 2000×1050) screenshot
-   of your game, and update `alt` to describe it.
-3. No online play? Delete `src/worker/`, `src/shared/`, `wrangler.dev.jsonc`,
-   the `relay:dev` script, the `relay` block in `game.yaml` and the second half
-   of the `typecheck` script.
-4. Any engine works. The platform only needs `build.command` to leave a static
-   site in `build.output`.
-
-## Checks
-
-`npm run check` type-checks the game and the relay and runs the tests. The
-shared workflow runs the same command on every push and pull request.
+The full guide is at [github.com/andrenijman-games](https://github.com/andrenijman-games).

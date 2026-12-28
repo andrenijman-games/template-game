@@ -1,5 +1,5 @@
 // Dots: move with the arrow keys. Alone it runs entirely in the page; with
-// ?room=CODE it joins that room on the relay and draws everyone in it.
+// ?room=CODE it joins that room on the server and draws everyone in it.
 import "./style.css";
 import { FIELD, type Dot, type ServerMsg } from "./shared/protocol.ts";
 
@@ -9,16 +9,11 @@ const ctx = canvas.getContext("2d")!;
 canvas.width = FIELD.width;
 canvas.height = FIELD.height;
 
-// The relay sits beside the game: x.andrenijman.com → x-relay.andrenijman.com.
-// Local development talks to `npm run relay:dev`. If the registry gives the
-// relay another address, set VITE_RELAY_URL (e.g. in .env.production).
-function relayUrl(room: string): string {
-  const { hostname } = location;
-  const base = import.meta.env.VITE_RELAY_URL
-    ?? (hostname === "localhost" || hostname === "127.0.0.1"
-      ? "ws://localhost:8787"
-      : `wss://${hostname.replace(/^([^.]+)\./, "$1-relay.")}`);
-  return `${base}/ws?room=${encodeURIComponent(room)}`;
+// The server is on the game's own address. In development it is the one
+// `npm run server:dev` starts.
+function serverUrl(room: string): string {
+  const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  return `${local ? "ws://localhost:8787" : `wss://${location.host}`}/ws?room=${encodeURIComponent(room)}`;
 }
 
 const me: Dot = { id: "me", name: "you", x: FIELD.width / 2, y: FIELD.height / 2, hue: 200 };
@@ -28,7 +23,7 @@ let socket: WebSocket | null = null;
 
 const room = new URLSearchParams(location.search).get("room");
 if (room) {
-  socket = new WebSocket(relayUrl(room));
+  socket = new WebSocket(serverUrl(room));
   socket.onopen = () => {
     status.textContent = `Room ${room.toUpperCase()}`;
     socket!.send(JSON.stringify({ t: "hello", name: localStorage.getItem("name") ?? "player" }));

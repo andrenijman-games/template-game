@@ -1,38 +1,20 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/andrenijman-games/platform/main/schema/game.schema.json
-# What the games platform needs to know about this game. Reference:
-# https://github.com/andrenijman-games/.github/blob/main/CONTRIBUTING.md
-schema: 1
-publish: false   # set true when it is ready to go live
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/AndreNijman/games-site/main/platform/game.schema.json
+# This file puts the game on games.andrenijman.com. Every setting is explained
+# at https://github.com/andrenijman-games
 name: Dots
-description: "A tiny browser game template: move your dot with the arrow keys, alone or with friends in an online room."
-meta: Template · arrow keys · online rooms
-genre: [Action, Multiplayer]
-screenshot: .github/game-card.png
+description: A tiny game to start from. Move your dot with the arrow keys, alone or with friends in an online room.
+author: Your Name
+genre: [Arcade, Multiplayer]
+meta: Arrow keys · alone or in online rooms
+screenshot: screenshot.png
 alt: "Dots in play: three coloured dots on a dark field, each with a player name beneath it"
-label: Play Dots, a tiny browser game template
-
-author:
-  type: Person
-  name: Your Name
-  url: https://github.com/your-name
 
 build:
-  node: 22
-  install: npm ci
-  checks: ["npm run check"]
-  command: npm run build
-  output: dist
+  checks: [npm run check]
 
-# Online play. Remove this block for a game without a relay, or keep it and
-# ask Andre to allow a relay in the registry.
-relay:
+# Online play. Delete this block, src/worker and src/shared for a game without it.
+server:
   main: src/worker/index.ts
-  durableObjects:
-    - binding: ROOMS
-      class: Room
-  migrations:
-    - tag: v1
-      new_sqlite_classes: [Room]
-  watch: ["src/worker/**", "src/shared/**", "package.json", "package-lock.json", "game.yaml"]
+  rooms:
+    ROOMS: Room
   health: /health
